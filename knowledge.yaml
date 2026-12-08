@@ -73,7 +73,7 @@ units:
     triggers: [ main, entry point, start, launch ]
     content_hash:
       algorithm: sha256
-      value: "d521f1463fdc9e1e5e05f8af0c4a15e4a39eda8476ef1c37f833fa78e8da7d4d"
+      value: "e632da82e3493e55f55b169e3db4e5aec6ee47bac40f2752b833fe9562894021"
 
   - id: view
     path: view.go

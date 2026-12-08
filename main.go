@@ -9,9 +9,19 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 )
 
-const version = "0.32.0"
+// version is set from the release tag at build time (release.yml: -ldflags "-X main.version=…"),
+// and release.yml checks that the built binary reports the tag. It used to be a constant edited by
+// hand, and it drifted: v0.31.2 and v0.31.3 reported 0.31.1, and v0.32.1 reports 0.32.0.
+// A build without the flag (go build, go run) says "dev".
+var version = "dev"
 
 func main() {
+	// kcp-dashboard --version — print the version and exit
+	if len(os.Args) == 2 && (os.Args[1] == "--version" || os.Args[1] == "version") {
+		fmt.Println(version)
+		return
+	}
+
 	// kcp-dashboard serve [-port N] — start hook daemon (no TUI)
 	if len(os.Args) >= 2 && os.Args[1] == "serve" {
 		serveFlags := flag.NewFlagSet("serve", flag.ExitOnError)
